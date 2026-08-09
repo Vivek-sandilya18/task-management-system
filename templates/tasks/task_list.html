@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block content %}
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px;">
+        <h2 style="margin:0;">My Tasks</h2>
+        <span class="task-counter">{{ tasks|length }} total</span>
+    </div>
+    <a href="{% url 'task_create' %}" class="btn btn-add">+ Add Task</a>
+    <br><br>
+    {% for task in tasks %}
+        <div class="card">
+            <h3> {{ task.title }}</h3>
+            <p>{{ task.description }}</p>
+            <p><span class="status-badge status-{{ task.status }}">{{ task.get_status_display }}</span></p>
+            <a href="{% url 'task_update' task.pk %}" class="btn btn-edit"> Edit</a>
+            <a href="{% url 'task_delete' task.pk %}" class="btn btn-delete"
+               onclick="return confirm('Delete this task?')"> Delete</a>
+        </div>
+    {% empty %}
+        <div class="empty-state">
+            <p>🗒️</p>
+            <p>No tasks yet. Add your first one!</p>
+        </div>
+    {% endfor %}
+{% endblock %}
