@@ -8,7 +8,13 @@
         * { box-sizing: border-box; margin: 0; padding: 0; }
         body {
             font-family: 'Poppins', sans-serif;
-            background: linear-gradient(135deg, #6b7293 0%, #764ba2 100%);
+            background-image:
+                linear-gradient(rgba(20,20,35,0.55), rgba(20,20,35,0.55)),
+                url('https://picsum.photos/seed/taskmanager/1920/1080');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            background-repeat: no-repeat;
             min-height: 100vh;
             color: #1a1a1a;
             animation: fadeIn 0.4s ease;
@@ -24,13 +30,12 @@
         ::selection { background: #667eea; color: #fff; }
 
         .navbar {
-            background: rgba(255,255,255,0.08);
-            backdrop-filter: blur(12px);
+            background: linear-gradient(135deg, #6b7293 0%, #764ba2 100%);
             padding: 18px 40px;
             display: flex;
             align-items: center;
             justify-content: space-between;
-            border-bottom: 1px solid rgba(255,255,255,0.15);
+            box-shadow: 0 4px 16px rgba(0,0,0,0.1);
         }
         .navbar-brand {
             color: #fff;
@@ -79,23 +84,23 @@
             font-size: 30px;
             font-weight: 700;
             margin-bottom: 24px;
-            color: #fff;
-            text-shadow: 0 2px 8px rgba(0,0,0,0.15);
+            color: #ffffff;
+            text-shadow: 0 2px 8px rgba(0,0,0,0.3);
         }
 
         .card {
-            background: #efefef;
+            background: #ffffff;
             padding: 24px 26px;
             margin-bottom: 16px;
             border-radius: 14px;
-            box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+            box-shadow: 0 4px 16px rgba(0,0,0,0.06);
             border-left: 5px solid #667eea;
             transition: transform 0.2s, box-shadow 0.2s;
             animation: slideUp 0.3s ease;
         }
         .card:hover {
             transform: translateY(-3px);
-            box-shadow: 0 12px 30px rgba(0,0,0,0.2);
+            box-shadow: 0 10px 24px rgba(0,0,0,0.1);
         }
         .card h3 { margin: 0 0 8px 0; font-size: 19px; color: #1f2937; font-weight: 600; }
         .card p { margin: 6px 0; color: #6b7280; font-size: 14px; }
@@ -123,7 +128,7 @@
             padding: 13px 26px;
             font-size: 14px;
             border-radius: 10px;
-            box-shadow: 0 6px 16px rgba(102,126,234,0.4);
+            box-shadow: 0 6px 16px rgba(102,126,234,0.3);
         }
 
         input, textarea, select {
@@ -147,7 +152,7 @@
             background: #fff;
             padding: 34px;
             border-radius: 16px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            box-shadow: 0 8px 24px rgba(0,0,0,0.08);
             max-width: 480px;
             animation: slideUp 0.3s ease;
         }
@@ -166,7 +171,7 @@
         .empty-state {
             text-align: center;
             padding: 70px 20px;
-            background: rgba(255,255,255,0.9);
+            background: rgba(255,255,255,0.95);
             border-radius: 16px;
             color: #9ca3af;
         }
